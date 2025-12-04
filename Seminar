@@ -1,0 +1,23 @@
+import logging
+import time
+from datetime import datetime, timedelta
+
+logging.basicConfig(
+    filename="events.txt",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+def check_event():
+    logging.info("Hadisə baş verdi.")
+
+start_time = datetime.now()
+end_time = start_time + timedelta(hours=2)
+
+logging.info("Hərəkət başladı")
+
+while datetime.now() < end_time:
+    check_event()
+    time.sleep(10)
+
+logging.info("Hərəkət bitdi")
